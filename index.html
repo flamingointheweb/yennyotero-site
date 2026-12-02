@@ -113,6 +113,13 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,48px);line-
 .stage{--sh:clamp(260px,34vw,440px);--pd:clamp(14px,2vw,26px);display:grid;place-items:center;height:var(--sh);padding:var(--pd);box-sizing:border-box;background:var(--mist);border-radius:6px;overflow:hidden}
 .stage img{max-width:100%;max-height:calc(var(--sh) - 2 * var(--pd));width:auto;height:auto;object-fit:contain;border-radius:4px;box-shadow:0 10px 34px -14px rgba(23,46,77,.5);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .cs:hover .stage img{transform:scale(1.025)}
+
+/* vignettes preview */
+.vig{position:absolute;pointer-events:none;height:auto;opacity:.95}
+#code .wrap,#about .wrap,#contact .wrap{position:relative}
+.vig-cup{width:clamp(110px,13vw,170px);right:0;top:-6px;transform:rotate(-4deg)}
+.vig-blossom{width:clamp(170px,20vw,260px);right:-6px;top:clamp(-120px,-9vw,-70px)}
+@media(max-width:700px){.vig-cup{width:84px;top:-4px}.vig-blossom{width:130px;top:-54px;right:-14px}}
 /* paper style preview */
 .scrib{vertical-align:-4px;margin-left:4px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .btn:hover .scrib{transform:translateY(3px) rotate(-4deg)}
@@ -454,7 +461,7 @@ footer a{color:#c9d7e4;text-underline-offset:3px}footer .wrap{display:flex;justi
 </div>
 </div>
 </div></section>
-<section id="code"><div class="wrap">
+<section id="code"><div class="wrap"><img alt="" aria-hidden="true" class="vig vig-cup" decoding="async" loading="lazy" src="img/vig-cup.webp"/>
 <div class="head rv"><span class="lab">Built in code</span></div>
 <p class="lede rv">Opening the bonnet on my recent products: what I built, how, and what it means. My public code is on <a href="https://github.com/flamingointheweb" rel="noopener" target="_blank">GitHub</a>, and I’m happy to walk through the rest live.</p>
 <div class="ide rv"><div class="ide-bar"><i></i><i></i><i></i><span>bachata-connect · what I built</span></div>
@@ -463,7 +470,7 @@ footer a{color:#c9d7e4;text-underline-offset:3px}footer .wrap{display:flex;justi
 <div aria-label="Stack" class="chips rv"><span>TypeScript</span><span>React</span><span>Next.js</span><span>Supabase + RLS</span><span>Stripe Connect</span><span>Web Push</span><span>Claude API</span><span>Playwright</span><span>Vitest</span><span>Python</span><span>Figma</span></div>
 <p class="note rv">How I work: 2,100 commits since May in small pull requests, CI with typecheck, unit and end-to-end tests, and new features behind flags until they’re ready. The main repository is private while it holds participant data. The design system is public: <a href="https://github.com/flamingointheweb/design-system-showcase">the code</a> and <a href="https://ds.yennyotero.com">a live demo</a>. I am happy to walk through the main codebase live.</p>
 </div></section>
-<section id="about"><div class="wrap">
+<section id="about"><div class="wrap"><img alt="" aria-hidden="true" class="vig vig-blossom" decoding="async" loading="lazy" src="img/vig-blossom.webp"/>
 <div class="head rv"><span class="lab">About</span></div>
 <div class="about">
 <img alt="Yenny Otero smiling at her desk, with the London skyline through the window behind her." class="rv" height="1250" loading="lazy" sizes="(min-width:761px) 300px, 260px" src="img/yenny-office-1000.webp" srcset="img/yenny-office-600.webp 600w, img/yenny-office-1000.webp 1000w" width="1000"/>
