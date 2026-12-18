@@ -419,7 +419,7 @@ table.pos tr.row:focus-visible{outline:3px solid #8DBEFF;outline-offset:-3px}
   <a class="wm" href="#" data-act="to-home" aria-label="Zen Educate home">zen<small>EDUCATE</small></a>
   <nav aria-label="Main"><button aria-current="true" data-act="to-home">Hiring plans</button><button data-act="noop">Educators</button><button data-act="noop">Schools</button><button data-act="noop">Invoices</button></nav>
   <div class="sp"></div>
-  <div class="who"><span class="nm small" style="font-weight:700">Dana Hughes, District HR</span><div class="av" id="topav" aria-hidden="true"></div></div>
+  <div class="who"><span class="nm small" style="font-weight:700">Daniel Hughes, District HR</span><div class="av" id="topav" aria-hidden="true"></div></div>
 </div>
 </header>
 
@@ -775,8 +775,8 @@ const FACTS=[
 ];
 const SAYS={ret:'returning educators',calm:'a calm, patient manner',small:'small-group reading experience',warm:'warmth with children over test scores'};
 const SCRIPT={
- dictate:[['d','I’m Dana, walking through Hillcrest now.'],['d','We need two teachers for grades three and four, and two classroom aides, from 24 August.'],['d','What matters most is people who have worked here. Our families know them.'],['d','We’re a calm school. Mornings are small-group reading, so patience matters more than anything.'],['d','Honestly, we care about warmth with the kids more than test scores.'],['d','That’s it for now.']],
- call:[['a','Hi Dana, it’s Zen. Tell me about September at Hillcrest in your own words.'],['d','We need two teachers, grades three and four, and two classroom aides.'],['a','From 24 August?'],['d','Yes. And people who have worked here before, our families know them.'],['a','What does the school feel like?'],['d','Calm. Small-group reading in the mornings. Patience matters most, and warmth over test scores.']],
+ dictate:[['d','I’m Daniel, walking through Hillcrest now.'],['d','We need two teachers for grades three and four, and two classroom aides, from 24 August.'],['d','What matters most is people who have worked here. Our families know them.'],['d','We’re a calm school. Mornings are small-group reading, so patience matters more than anything.'],['d','Honestly, we care about warmth with the kids more than test scores.'],['d','That’s it for now.']],
+ call:[['a','Hi Daniel, it’s Zen. Tell me about September at Hillcrest in your own words.'],['d','We need two teachers, grades three and four, and two classroom aides.'],['a','From 24 August?'],['d','Yes. And people who have worked here before, our families know them.'],['a','What does the school feel like?'],['d','Calm. Small-group reading in the mornings. Patience matters most, and warmth over test scores.']],
  chat:[['z','Tell me about Hillcrest in September. Who do you need, and what is the school like?'],['u','Two teachers for grades 3 and 4 and two aides, from 24 August.'],['z','Got it. Anything about the people you want beyond their qualifications?'],['u','People who have worked here, our families know them.'],['z','What does a good day look like at Hillcrest?'],['u','Calm, small-group reading, lots of patience. Warmth matters more than test scores.']]
 };
 function joinAnd(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
@@ -809,7 +809,7 @@ function talkLeft(mode){
   if(!on)return `<div class="card flat" style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;background:#F9FBFE"><h3>${mode==='dictate'?'Record it while you walk the school':mode==='call'?'Let Zen call you':'Build it with an agent in chat'}</h3><p class="muted">${mode==='dictate'?'Open the phone app, press record and talk through the school like you would to a colleague. Four minutes is plenty.':mode==='call'?'Zen calls at a time you choose and asks a few questions. You just talk. No forms.':'Type or talk to the agent. The profile builds next to the chat and you can correct it as you go.'}</p><button class="btn primary" data-act="talk-start" data-m="${mode}">${mode==='dictate'?'Start recording (demo)':mode==='call'?'Start the call (demo)':'Start the chat (demo)'}</button></div>`;
   const wave='<div class="wave'+(T.run?'':' off')+'" aria-hidden="true">'+Array.from({length:26},(_,i)=>`<i style="animation-duration:${.7+((i*37)%7)/10}s"></i>`).join('')+'</div>';
   if(mode==='dictate')return `<div class="phone"><div class="scr"><div class="cam">${portrait('Dana Hughes',{wide:true,tall:true})}<div class="rec"><i></i>${T.run?'Recording':'Stopped'} · 0:${String(10+t*34).slice(0,2)}</div></div>${wave}<div class="caps" aria-live="polite">${lines.map(l=>`<p>${esc(l[1])}</p>`).join('')}</div></div></div>`;
-  if(mode==='call')return `<div class="callui"><div class="who"><div class="cav">Z</div><div><b style="font-size:17px">Zen assistant</b><div class="small" style="opacity:.8">${T.run?'On a call with Dana · 3:12':'Call ended'}</div></div></div>${wave}${lines.map(l=>`<p class="${l[0]==='a'?'a':''}"><b>${l[0]==='a'?'Zen':'Dana'}:</b> ${esc(l[1])}</p>`).join('')}</div>`;
+  if(mode==='call')return `<div class="callui"><div class="who"><div class="cav">Z</div><div><b style="font-size:17px">Zen assistant</b><div class="small" style="opacity:.8">${T.run?'On a call with Daniel · 3:12':'Call ended'}</div></div></div>${wave}${lines.map(l=>`<p class="${l[0]==='a'?'a':''}"><b>${l[0]==='a'?'Zen':'Daniel'}:</b> ${esc(l[1])}</p>`).join('')}</div>`;
   return `<div class="card flat"><div class="chat" aria-live="polite">${lines.map(l=>`<div class="bub ${l[0]}">${esc(l[1])}</div>`).join('')}</div></div>`;
 }
 
@@ -896,7 +896,7 @@ function schoolPage(){
   const n=S.schoolId,s=sprof(n),l=POS.filter(p=>p.school===n),isH=n==='Hillcrest Elementary',conf=isH&&S.saved.hillcrest;
   const roles=[...new Set(l.map(p=>p.role))].map(r=>RK[r]);
   const seen=new Set(),eds=[];l.forEach(p=>p.cands.slice(0,2).forEach(c=>{if(!seen.has(c.name)&&eds.length<4){seen.add(c.name);eds.push({c,p})}}));
-  const fromWalk=isH?`<h3 style="margin-top:20px">From Dana’s walk-through</h3><ul class="bl">${Object.keys(SAYS).map(k=>`<li><span><b>${SAYS[k][0].toUpperCase()+SAYS[k].slice(1)}</b> <span class="muted">· ${LVL[S.lv[k]]}</span></span></li>`).join('')}</ul>`:'';
+  const fromWalk=isH?`<h3 style="margin-top:20px">From Daniel’s walk-through</h3><ul class="bl">${Object.keys(SAYS).map(k=>`<li><span><b>${SAYS[k][0].toUpperCase()+SAYS[k].slice(1)}</b> <span class="muted">· ${LVL[S.lv[k]]}</span></span></li>`).join('')}</ul>`:'';
   return `<button class="back" data-act="to-plan-schools">← All schools</button>
   <div class="hero fade" style="background:hsl(${s.h} 40% 18%);grid-template-columns:1fr"><div class="tx"><div class="pill ${conf?'matched':'blue'}" style="align-self:flex-start;background:#fff"><i></i>${conf?'Profile confirmed by the principal':'Profile drafted from your notes. Play it back to confirm.'}</div><h1>${n}</h1><p style="font-weight:700;color:#fff">${s.label}</p><div class="tg">${s.tags.map(t=>`<span style="background:rgba(255,255,255,.92)">${t}</span>`).join('')}</div></div></div>
   <div class="grid2">
@@ -908,7 +908,7 @@ function schoolPage(){
    </div>
    <div style="display:flex;flex-direction:column;gap:20px">
     <div class="card"><h2>Hard requirements</h2><p class="small muted" style="margin:4px 0 8px">Inferred from the roles, so nobody had to write them out.</p><ul class="bl ck">${roles.map(r=>`<li><span><b>${r.short}</b><br><span class="small muted">${r.cert}</span></span></li>`).join('')}<li><span><b>Background check cleared</b><br><span class="small muted">Every educator, every time</span></span></li></ul></div>
-    <div class="card"><h2>How Zen learned this</h2><p class="muted" style="margin-top:6px">${isH?(conf?'Dana walked the school and dictated for four minutes. Zen played it back and Dana confirmed it.':'From Dana’s notes in your spreadsheet: “principal wants people who’ve been here”. Not yet confirmed.'):'From the notes in your spreadsheet and past placements at this school. Not yet confirmed by the principal.'}</p><div class="row-actions" style="margin-top:14px"><button class="btn primary sm" data-act="talk-quick">${conf?'Update by voice':'Play it back to confirm'}</button><button class="btn sm" data-act="noop">Edit by hand</button></div></div>
+    <div class="card"><h2>How Zen learned this</h2><p class="muted" style="margin-top:6px">${isH?(conf?'Daniel walked the school and dictated for four minutes. Zen played it back and Daniel confirmed it.':'From Daniel’s notes in your spreadsheet: “principal wants people who’ve been here”. Not yet confirmed.'):'From the notes in your spreadsheet and past placements at this school. Not yet confirmed by the principal.'}</p><div class="row-actions" style="margin-top:14px"><button class="btn primary sm" data-act="talk-quick">${conf?'Update by voice':'Play it back to confirm'}</button><button class="btn sm" data-act="noop">Edit by hand</button></div></div>
     <div class="guard"><span aria-hidden="true">ⓘ</span><span><b>One profile per school, not per job.</b> Every new vacancy at ${n} starts with this already known.</span></div>
    </div>
   </div>`;
