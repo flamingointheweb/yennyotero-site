@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Reimagining long-term hiring at Zen · Yenny Otero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#171715;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{width:1920px;height:1080px;box-sizing:border-box;position:absolute;left:0;top:0;overflow:hidden}
+#stage section:not(.on){display:none!important}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font:14px 'Source Sans 3',system-ui,sans-serif;color:#C9C5B8;background:rgba(23,23,21,.92)}
+#bar a{color:#F2A9C0;text-decoration:none;margin-left:16px}
+#bar button{background:none;border:1px solid #55524A;color:#F7F5EF;border-radius:4px;padding:5px 12px;font:inherit;cursor:pointer}
+#bar button:focus-visible,#bar a:focus-visible{outline:2px solid #F2A9C0;outline-offset:2px}
+
+:root{--ink:#171715;--soft:#4a4944;--bg:#F7F5EF;--bg2:#EFEBE0;--dark:#172E4D;--accent:#172E4D;--pink:#D23B6B;--amber:#B4204C;--amberbg:#FBEEF2;--line:#DDD8CB;--light:#F7F5EF;--lightsoft:#C9D5E0;--mist:#D8E2E5;--card:#FFFDF8}
+section{padding:128px 128px 160px;background:var(--bg);color:var(--ink);font-family:'Source Sans 3',Arial,sans-serif;font-size:30px;line-height:1.4}
+section.alt{background:var(--bg2)}
+section.dark{background:var(--dark);color:var(--light)}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif;margin:0;font-weight:400;letter-spacing:-.02em}
+h1{font-size:112px;line-height:1.02}
+h2{font-size:64px;line-height:1.08;max-width:1500px}
+h3{font-size:38px;line-height:1.15}
+em{font-style:italic;color:var(--pink)}
+.dark em{color:#F2A9C0}
+p{margin:0}
+.eyebrow{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:32px;color:var(--pink);margin-bottom:18px}
+.dark .eyebrow{color:#F2A9C0}
+.lead b{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:1.12em;color:var(--ink)}
+.dark .lead b{color:var(--light)}
+.lead{font-size:34px;color:var(--soft);line-height:1.4}
+.dark .lead{color:var(--lightsoft)}
+.small{font-size:24px;color:var(--soft)}
+.dark .small{color:var(--lightsoft)}
+.top{display:flex;flex-direction:column;gap:0}
+.row{display:flex;gap:32px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:20px;flex:1}
+.card{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:24px 0 0;display:flex;flex-direction:column;gap:16px;flex:1}
+.card.teal{background:var(--accent);border:0;border-radius:0;padding:32px 36px;color:#fff}
+.card.teal p,.card.teal li{color:#fff}
+.card.amber{background:none;border-top-color:var(--pink)}
+.card.muted{background:none;border-top-color:var(--line)}
+.card p b{font-family:'Newsreader',Georgia,serif;font-weight:400;font-style:italic;font-size:1.1em;color:var(--pink)}
+.card p,.card li{font-size:28px;color:var(--soft)}
+.card h3{color:var(--ink)}
+.card.teal h3{color:#fff}
+ul{margin:0;padding-left:34px;display:flex;flex-direction:column;gap:12px}
+li{font-size:30px;color:var(--soft)}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+.foot p{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:26px;color:#6b6a63}
+.foot.dk{border-color:#3A5273}
+.foot.dk p{color:var(--lightsoft)}
+.big{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:96px;line-height:1;color:var(--pink)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:28px;color:var(--pink);text-align:left;padding:14px 20px;border-bottom:1.5px solid var(--ink);font-weight:400}
+.tbl td{font-size:26px;line-height:1.3;color:var(--ink);padding:11px 20px;border-bottom:1.5px solid var(--line);vertical-align:top}
+.tbl td.k{font-weight:600}
+.tbl td.v{font-weight:600;color:var(--amber)}
+.node{position:absolute;box-sizing:border-box;border-radius:2px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.node h3{font-size:34px}
+.node p{font-size:24px;line-height:1.3}
+.node.auto{background:var(--card);border:2px solid var(--accent)}
+.node.auto p{color:var(--soft)}
+.node.human{background:var(--amberbg);border:2px solid var(--pink)}
+.node.human p{color:#4A2330}
+.node.side{background:var(--mist);border:2px dashed #7A93A3}
+.node.side p{color:#2c3d4d}
+.step{display:flex;flex-direction:column;gap:14px;background:none;border:0;border-top:2px solid #9AAAB4;border-radius:0;padding:18px 4px 0;flex:1}
+.step.on{background:none;border-top:3px solid var(--accent)}
+.step.on p,.step.on h3{color:var(--ink)}
+.step b{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400;font-size:1.15em;color:var(--pink);margin-right:6px}
+.step p{font-size:26px;color:var(--soft);line-height:1.3}
+.flowrow{display:flex;align-items:center;gap:20px}
+.flowrow x-shape{width:40px;height:28px}
+.tag{display:inline-block;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:30px;color:var(--pink);margin-bottom:6px}
+.stage{background:var(--mist);padding:22px;border-radius:3px;display:flex}
+.stage img{width:100%;height:470px;object-fit:cover;object-position:top left;display:block;border:1.5px solid #B8C8CE;background:#fff}
+.shot{width:100%;height:330px;object-fit:cover;object-position:top left;border:1.5px solid #B8C8CE;background:#fff;display:block}
+a{color:var(--amber);font-weight:600}
+.cap{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:30px;color:var(--ink)}
+
+</style></head><body>
+<div id="stage"><section id="cover" style="padding:0;display:flex;flex-direction:row;background:var(--bg)">
+<div style="display:flex;flex-direction:column;justify-content:center;gap:30px;width:900px;padding:128px 0 128px 128px">
+<p class="eyebrow">Design task · Zen Educate</p>
+<h1>From jobs to <em>hiring plans</em></h1>
+<p class="lead">Reimagining long-term hiring for a district that needs 100 educators across 30 schools by September.</p>
+<p class="small" style="margin-top:12px">Yenny Otero · December 2026</p>
+</div>
+<div style="flex:1;background:url(img/hero.webp) center/cover"></div>
+
+</section>
+<section id="problem">
+<p class="eyebrow">The problem</p>
+<h2>Zen is built for one job at a time. Districts hire <em>a hundred at once</em>.</h2>
+<div class="row" style="margin-top:48px">
+<div class="card"><h3>What Zen has solved</h3>
+<ul><li>Short-term jobs: tell Zen what you need this morning and educators are found fast.</li><li>94% average fill rate across US schools.</li><li>1,000+ US schools and 60+ districts.</li></ul></div>
+<div class="card amber"><h3>What breaks for long-term roles</h3>
+<ul><li>Roles need richer detail, so schools phone or email instead.</li><li>Zen staff key in and manage each role by hand.</li><li>A district’s 80 to 100 vacancies live in a spreadsheet.</li><li>Who fits which school lives in people’s heads.</li></ul></div>
+</div>
+<p class="lead" style="margin-top:40px">My reading: operations effort grows with every vacancy, not with every district.</p>
+<p class="small" style="margin-top:12px">Figures from zeneducate.com/us. The long-term workflow is as described in the brief.</p>
+<div class="foot"><p>From jobs to hiring plans</p><p>2</p></div>
+
+</section>
+<section id="method">
+<p class="eyebrow">Approach</p>
+<h2>I start with three Cs: <em>customer, context and company</em></h2>
+<div class="row" style="margin-top:32px">
+<div class="card"><h3>Customer</h3><p style="font-size:24px">Who is involved, and what job does each hire Zen to do?</p><ul><li style="font-size:24px">District HR: fill every position by September</li><li style="font-size:24px">Principal: someone who fits my school</li><li style="font-size:24px">Educator: a role that fits my life and values</li><li style="font-size:24px">Zen ops: place people well without being the bottleneck</li></ul></div>
+<div class="card"><h3>Context</h3><p style="font-size:24px">Everything they use today, not only direct competitors.</p><ul><li style="font-size:24px">Spreadsheets and sticky notes</li><li style="font-size:24px">Email threads and phone calls</li><li style="font-size:24px">District HR systems</li><li style="font-size:24px">Agencies and job boards</li></ul></div>
+<div class="card"><h3>Company</h3><p style="font-size:24px">What Zen is uniquely good at, and where AI helps.</p><ul><li style="font-size:24px">Front-line staff trained to solve this one to one</li><li style="font-size:24px">A matching engine proven on short-term jobs</li><li style="font-size:24px">Relationships with 1,000+ US schools</li></ul></div>
+</div>
+<p class="small" style="margin-top:28px">With only a few hours, these are hypotheses. The next step would be to interview and observe districts, principals, educators and Zen ops.</p>
+<div class="foot"><p>From jobs to hiring plans</p><p>3</p></div>
+
+</section>
+<section id="fuzzy" class="alt">
+<p class="eyebrow">Company superpower</p>
+<h2>Zen’s skill is solving this one to one. The job is to make that scale.</h2>
+<div class="row" style="margin-top:40px">
+<div class="card" style="flex:1.1"><h3>A lesson from Moneybarn</h3><p>Car finance brokers and car dealers solved each deal in a one-to-one conversation. It worked, but it could not scale.</p><p>What I took from it: a system has to know what can stay fuzzy and what must be a hard requirement.</p></div>
+<div class="card teal"><h3>Hard requirements</h3><p>Must pass, or no match.</p><ul><li style="font-size:28px">Certification and checks</li><li style="font-size:28px">Availability and start date</li><li style="font-size:28px">Location range</li><li style="font-size:28px">Role and hours</li></ul></div>
+<div class="card amber"><h3>Fuzzy preferences</h3><p>Weigh them, rank by them, discuss them.</p><ul><li style="font-size:28px">School culture and values</li><li style="font-size:28px">Age group and subject</li><li style="font-size:28px">Continuity with a student</li><li style="font-size:28px">Style and personality</li></ul></div>
+</div>
+<p class="lead" style="margin-top:36px"><b>Hard requirements filter. Fuzzy preferences rank and start a conversation.</b></p>
+<div class="foot"><p>From jobs to hiring plans</p><p>4</p></div>
+
+</section>
+<section id="reframe">
+<p class="eyebrow">Framing</p>
+<h2>Don’t capture one job at a time. Ask what can come in <em>in bulk</em>, and what needs a person.</h2>
+<div class="row" style="margin-top:36px;gap:56px">
+<div class="card" style="border-top-color:var(--accent)"><h3>Bulk and automated</h3>
+<ul><li>Reading a spreadsheet, an email or a call</li><li>Grouping roles that repeat</li><li>Filling in pay, hours and certifications</li><li>Checking licences and records</li><li>A first match across every position</li></ul></div>
+<div class="card amber"><h3>Human</h3>
+<ul><li>What a school is really like</li><li>The play-back, where a district confirms</li><li>Trade-offs when there are not enough educators</li><li>A principal’s wish against who is free</li><li>Meeting an educator, hearing their voice</li></ul></div>
+</div>
+<p class="lead" style="margin-top:32px;max-width:1500px">Automate what can be automated, so people have the time and space to bring more quality and more humanity to the conversations that matter.</p>
+<p class="small" style="margin-top:14px">Today both are done by hand, one job at a time, so they blur together. That is why it feels fuzzy.</p>
+<p class="small" style="margin-top:6px"><i>Hypothesis to test, taken from the brief: a district’s roles can come in as one plan.</i></p>
+<div class="foot"><p>From jobs to hiring plans</p><p>5</p></div>
+
+</section>
+<section id="assumptions">
+<p class="eyebrow">Assumptions</p>
+<h2>Five things I would validate before building</h2>
+<table class="tbl" style="margin-top:32px"><tr><th style="width:620px">Assumption</th><th style="width:440px">Why it matters</th><th>How I would test it</th></tr>
+<tr><td class="k">Most of a district’s roles repeat: 10 to 15 role types, not 100 unique jobs.</td><td class="">Decides whether templates and bulk edits do most of the work.</td><td class="">Count role types in 3 real district files.</td></tr>
+<tr><td class="k">The core facts already exist in one file or system.</td><td class="">Decides whether import beats a form.</td><td class="">Ask 5 districts for last year’s vacancy list.</td></tr>
+<tr><td class="k">School, role, start date and hours are enough to begin matching.</td><td class="">Sets how little we ask up front.</td><td class="">Watch which fields ops chase most.</td></tr>
+<tr><td class="k">District HR buys, but principals have a say.</td><td class="">Decides who the second user is.</td><td class="">Interview 3 HR leads and 4 principals.</td></tr>
+<tr><td class="k">Ops use rules of thumb a system could learn.</td><td class="">This tacit knowledge is the matching advantage.</td><td class="">Record 10 ops matching sessions.</td></tr>
+</table>
+<p class="small" style="margin-top:24px">Also on my list: schools will describe their culture, educators will record an intro, and both will try voice or agent capture.</p>
+<div class="foot"><p>From jobs to hiring plans</p><p>6</p></div>
+
+</section>
+<section id="profiles">
+<p class="eyebrow">Where the match is won</p>
+<h2>The richer the profile, the <em>faster and better</em> the match</h2>
+<div class="row" style="margin-top:36px">
+<div class="card"><h3>School profile</h3>
+<p><b>Today:</b> role, hours, start date. The school’s personality lives in staff heads.</p>
+<p><b>Richer:</b> what it values and how it works, in the principal’s own words. One profile, reused for every job.</p></div>
+<div class="card"><h3>Educator profile</h3>
+<p><b>Today:</b> qualifications, availability, ratings. No sense of the person.</p>
+<p><b>Richer:</b> a short unrehearsed intro in their own voice, and the schools they thrive in.</p></div>
+<div class="card teal"><h3>Why it speeds up matching</h3><ul><li>Fewer calls to learn what a school wants</li><li>A better first shortlist</li><li>Faster decisions when principals see the person</li></ul></div>
+</div>
+<div class="card amber" style="margin-top:24px;flex:none;gap:10px;padding:28px 36px"><h3 style="font-size:34px">Hard requirements are checked automatically</h3><p>Zen connects to licence and certification registries and background-check and identity providers. It confirms the person is who they say they are, that documents are valid and have not expired, and that they hold the right qualification for each role. Anything doubtful goes to a person.</p></div>
+<div class="foot"><p>From jobs to hiring plans</p><p>7</p></div>
+
+</section>
+<section id="approaches" class="alt">
+<p class="eyebrow">Approaches I considered</p>
+<h2>Start with what districts use now. <em>Pilot richer ways</em> alongside.</h2>
+<table class="tbl" style="margin-top:28px"><tr><th style="width:430px">Way to capture</th><th style="width:480px">Profile it creates</th><th style="width:420px">Watch-out</th><th>Plan</th></tr>
+<tr><td class="k">A. Spreadsheet import with review</td><td class="">Facts: roles, schools, dates. Thin on personality.</td><td class="">Messy files need checking.</td><td class="v">Launch with it</td></tr>
+<tr><td class="k">B. Email, forwarded notes, phone calls</td><td class="">Notes that carry preferences, once read.</td><td class="">Hard to audit at 100 roles.</td><td class="v">Launch with it</td></tr>
+<tr><td class="k">C. Voice: dictate or an agent call</td><td class="">School profile in the principal’s own words.</td><td class="">Accents, noise. Play it back to confirm.</td><td class="v">Pilot with 5 districts</td></tr>
+<tr><td class="k">D. Chat agent that builds the profile live</td><td class="">Richer, and the principal edits as it grows.</td><td class="">Needs a good first question.</td><td class="v">Pilot</td></tr>
+<tr><td class="k">E. Educator intro: random questions on video</td><td class="">Educator profile with a person in it.</td><td class="">Consent, bias audit, legal review.</td><td class="v">Pilot, people watch clips</td></tr>
+</table>
+<p class="small" style="margin-top:20px">Later: HR-system integrations, once the profile model is proven. Ops-led matching stays as the fallback, and as the way to learn the rules.</p>
+<div class="foot"><p>From jobs to hiring plans</p><p>8</p></div>
+
+</section>
+<section id="inputs">
+<p class="eyebrow">What Zen needs</p>
+<h2>Ask for four things, infer the rest, add detail later</h2>
+<div class="row" style="margin-top:48px">
+<div class="card teal"><p class="tag" style="color:#F2A9C0">Ask</p><h3>Four fields per position</h3><ul><li>School</li><li>Role</li><li>Start date</li><li>Hours</li></ul><p>Copied from the district’s own file.</p></div>
+<div class="card"><p class="tag">Infer</p><h3>From the file and what Zen knows</h3><ul><li>Pay, from the district’s rate card</li><li>Certifications and checks, from the role</li><li>Commute, from school addresses</li><li>Grade and subject, from the title</li><li>Duplicates and typos</li></ul></div>
+<div class="card muted"><p class="tag" style="color:var(--soft)">Add later</p><h3>When it affects a match</h3><ul><li>School values and culture</li><li>Student continuity</li><li>Interview slots</li><li>Job description wording</li></ul></div>
+</div>
+<p class="lead" style="margin-top:28px"><b>Never ask twice.</b> One answer fills every position that shares it.</p>
+<div class="foot"><p>From jobs to hiring plans</p><p>9</p></div>
+
+</section>
+<section id="conversation">
+<p class="eyebrow">Getting the need in</p>
+<h2>Capture it in conversation, then <em>play it back</em> to confirm</h2>
+<div class="row" style="margin-top:36px;gap:48px;align-items:flex-start">
+<div class="col" style="flex:none;width:700px;gap:22px">
+<p class="lead">Dictate on a phone while walking the school, take a call from an agent, or chat with one. Zen builds the school’s profile live while the principal talks.</p>
+<p class="lead">Then it reads the profile back: “Hillcrest prefers returning educators. Is that right?” Nothing is matched until the district says yes.</p>
+<div class="card amber" style="flex:none"><p><b>Hypothesis:</b> districts will try voice if it feels like the phone call they make today. Test with five districts.</p></div>
+</div>
+<div class="stage" style="flex:1"><img src="img/talk2.jpg" alt="Dictate screen: phone with captions, school profile building, play-back card"></div>
+</div>
+<div class="foot"><p>From jobs to hiring plans</p><p>10</p></div>
+
+</section>
+<section id="schools" class="alt">
+<p class="eyebrow">Matching</p>
+<h2>Match on what a school needs <em>and</em> on what it is like</h2>
+<div class="row" style="margin-top:36px;gap:48px;align-items:flex-start">
+<div class="stage" style="flex:1"><img src="img/school2.jpg" alt="School profile for Lincoln Elementary with what matters, hard requirements and best-fit educators"></div>
+<div class="col" style="flex:none;width:620px;gap:22px">
+<p class="lead">One profile per school, not per job. Each school describes its own personality: warm and close-knit, results-driven, inclusion-first, faith-based.</p>
+<p class="lead">Hard requirements filter. The school’s values rank who is left, and show why.</p>
+<div class="card amber" style="flex:none"><p><b>Guardrails:</b> schools describe themselves. Matching never screens educators on protected characteristics. Legal review before launch.</p></div>
+</div>
+</div>
+<div class="foot"><p>From jobs to hiring plans</p><p>11</p></div>
+
+</section>
+<section id="educators">
+<p class="eyebrow">Educator profiles</p>
+<h2>Same person, same facts. <em>Now you can meet them.</em></h2>
+<div class="row" style="margin-top:32px;gap:36px">
+<div class="col" style="gap:14px"><p class="cap">Profile today</p><div class="stage"><img src="img/edutoday2.jpg" alt="Educator profile today: facts only"></div></div>
+<div class="col" style="gap:14px"><p class="cap">With a short, unrehearsed intro</p><div class="stage"><img src="img/eduplay2.jpg" alt="Educator profile with intro video, captions and clips"></div></div>
+</div>
+<p class="small" style="margin-top:20px">Three random questions on a phone, cut into short clips. People watch them. Zen does not score voices or faces.</p>
+<div class="foot"><p>From jobs to hiring plans</p><p>12</p></div>
+
+</section>
+<section id="system" class="alt">
+<p class="eyebrow">The system</p>
+<h2 style="max-width:1664px">From a messy file to a <em>confirmed educator</em></h2>
+<div style="position:relative;width:1664px;height:600px;margin-top:18px">
+<!-- N1 0,0,280,230  N2 346,0,280,230  N3 692,0,280,230  N4 1038,0,280,230  N5 1384,0,280,230  SUP 1038,360,280,170  LRN 346,590,1318,100 --><div class="node auto" style="left:0px;top:0px;width:280px;height:220px"><h3>1 Intake</h3><p>Voice, chat, spreadsheet or email. However the district already talks.</p></div><div class="node human" style="left:346px;top:0px;width:280px;height:220px"><h3>2 Understand</h3><p>Reads it, infers the rest, plays it back for the district to confirm.</p></div><div class="node auto" style="left:692px;top:0px;width:280px;height:220px"><h3>3 Plan</h3><p>One hiring plan. Positions grouped by role and school.</p></div><div class="node auto" style="left:1038px;top:0px;width:280px;height:220px"><h3>4 Match</h3><p>Hard requirements first, then fit with each school’s culture.</p></div><div class="node human" style="left:1384px;top:0px;width:280px;height:220px"><h3>5 Decide</h3><p>People settle the hard few. Offers go out.</p></div><svg style="position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px;pointer-events:none" aria-hidden="true"><defs><marker id="ah280_110" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8z" fill="#171715"/></marker></defs><line x1="280.0" y1="110.0" x2="346.0" y2="110.0" stroke="#171715" stroke-width="3" marker-end="url(#ah280_110)"/></svg><svg style="position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px;pointer-events:none" aria-hidden="true"><defs><marker id="ah626_110" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8z" fill="#171715"/></marker></defs><line x1="626.0" y1="110.0" x2="692.0" y2="110.0" stroke="#171715" stroke-width="3" marker-end="url(#ah626_110)"/></svg><svg style="position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px;pointer-events:none" aria-hidden="true"><defs><marker id="ah972_110" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8z" fill="#171715"/></marker></defs><line x1="972.0" y1="110.0" x2="1038.0" y2="110.0" stroke="#171715" stroke-width="3" marker-end="url(#ah972_110)"/></svg><svg style="position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px;pointer-events:none" aria-hidden="true"><defs><marker id="ah1318_110" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8z" fill="#171715"/></marker></defs><line x1="1318.0" y1="110.0" x2="1384.0" y2="110.0" stroke="#171715" stroke-width="3" marker-end="url(#ah1318_110)"/></svg><div class="node side" style="left:1038px;top:290px;width:280px;height:190px"><h3>Educator pool</h3><p>Skills, availability and a short intro video.</p></div><svg style="position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px;pointer-events:none" aria-hidden="true"><defs><marker id="ah1178_290" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8z" fill="#171715"/></marker></defs><line x1="1178.0" y1="290.0" x2="1178.0" y2="220.0" stroke="#171715" stroke-width="3" marker-end="url(#ah1178_290)"/></svg><div class="node side" style="left:346px;top:520px;width:1318px;height:120px"><h3>Learn</h3><p>Offers accepted, starts and 90-day retention tune how Zen reads files and ranks matches.</p></div><svg style="position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px;pointer-events:none" aria-hidden="true"><defs><marker id="ah1524_220" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8z" fill="#171715"/></marker></defs><line x1="1524.0" y1="220.0" x2="1524.0" y2="520.0" stroke="#171715" stroke-width="3" marker-end="url(#ah1524_220)"/></svg><svg style="position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px;pointer-events:none" aria-hidden="true"><defs><marker id="ah486_520" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8z" fill="#171715"/></marker></defs><line x1="486.0" y1="520.0" x2="486.0" y2="220.0" stroke="#171715" stroke-width="3" marker-end="url(#ah486_520)"/></svg><div class="node side" style="left:692px;top:290px;width:280px;height:190px"><h3>Schools</h3><p>A profile of each school’s values and culture.</p></div><svg style="position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px;pointer-events:none" aria-hidden="true"><defs><marker id="ah832_290" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8z" fill="#171715"/></marker></defs><line x1="832.0" y1="290.0" x2="832.0" y2="220.0" stroke="#171715" stroke-width="3" marker-end="url(#ah832_290)"/></svg><svg aria-label="Person" style="position:absolute;left:226px;top:-24px" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#FFF2D9" stroke="#D98A06" stroke-width="3"/><circle cx="22" cy="16" r="6" fill="#8A5300"/><path d="M10 35c0-7 5-11 12-11s12 4 12 11z" fill="#8A5300"/></svg><svg aria-label="Person" style="position:absolute;left:572px;top:-24px" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#FFF2D9" stroke="#D98A06" stroke-width="3"/><circle cx="22" cy="16" r="6" fill="#8A5300"/><path d="M10 35c0-7 5-11 12-11s12 4 12 11z" fill="#8A5300"/></svg><svg aria-label="Person" style="position:absolute;left:1610px;top:-24px" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#FFF2D9" stroke="#D98A06" stroke-width="3"/><circle cx="22" cy="16" r="6" fill="#8A5300"/><path d="M10 35c0-7 5-11 12-11s12 4 12 11z" fill="#8A5300"/></svg><p style="position:absolute;left:0;top:290px;width:300px;font-size:24px;line-height:1.35;color:#43525F">A <b>person</b> marks where people speak, confirm or decide. Other steps run on their own.</p>
+</div>
+<div class="foot"><p>From jobs to hiring plans</p><p>13</p></div>
+
+</section>
+<section id="humans">
+<p class="eyebrow">Automation and judgement</p>
+<h2>Automate the routine. Put people on <em>the hard calls</em>.</h2>
+<div class="row" style="margin-top:48px">
+<div class="card"><h3>Zen does</h3><ul><li>Reads and structures any file</li><li>Fills in pay, hours and certifications</li><li>Verifies identity, licences and background checks against official records</li><li>Ranks every educator for every position</li><li>Spots conflicts, such as one educator wanted by three schools</li></ul></div>
+<div class="card amber"><h3>People decide</h3><ul><li>Trade-offs between fill speed and fit</li><li>A principal’s request against the calendar</li><li>Shortages: widen the search, change the role, or wait</li><li>Sensitive placements such as continuity for an IEP student</li></ul></div>
+</div>
+<p class="lead" style="margin-top:40px"><b>Every hard call arrives as a recommendation with its consequence,</b> never a blank form.</p>
+<p class="small" style="margin-top:12px">Zen proposes automatically only above a strict fit threshold with no flags. The threshold loosens as its picks agree with ops.</p>
+<div class="foot"><p>From jobs to hiring plans</p><p>14</p></div>
+
+</section>
+<section id="focus" class="dark">
+<p class="eyebrow">Where I focused</p>
+<h2 style="max-width:1500px">The moment a messy spreadsheet becomes a plan, and the first view of what to do about it.</h2>
+<div class="col" style="margin-top:56px;gap:0;max-width:1300px">
+<p class="lead" style="border-top:1px solid #3A5273;padding:22px 0">Everything downstream depends on structured positions.</p>
+<p class="lead" style="border-top:1px solid #3A5273;padding:22px 0">It is where ops’ hidden knowledge first becomes visible and teachable.</p>
+<p class="lead" style="border-top:1px solid #3A5273;border-bottom:1px solid #3A5273;padding:22px 0">A fast first answer is what earns a district’s trust.</p>
+</div>
+<p class="small" style="margin-top:40px">Not first: HR-system integrations and fully automated offers. Both are better once the plan model is proven.</p>
+<div class="foot dk"><p>From jobs to hiring plans</p><p>15</p></div>
+
+</section>
+<section id="prototype" class="alt">
+<p class="eyebrow">Prototype</p>
+<h2>From a spoken brief to the hard decisions</h2>
+<div class="row" style="margin-top:36px;gap:28px">
+<div class="col" style="gap:14px"><div class="stage" style="padding:16px"><img style="height:330px" src="img/rec2.jpg" alt="Educator records an intro on a phone"></div><h3 style="font-size:34px">The educator records</h3><p class="small">Random question, 3-2-1, then short clips.</p></div>
+<div class="col" style="gap:14px"><div class="stage" style="padding:16px"><img style="height:330px" src="img/plan2.jpg" alt="The hiring plan"></div><h3 style="font-size:34px">The plan</h3><p class="small">100 positions at once, by status, role or school.</p></div>
+<div class="col" style="gap:14px"><div class="stage" style="padding:16px"><img style="height:330px" src="img/dec2.jpg" alt="Decisions"></div><h3 style="font-size:34px">Decisions</h3><p class="small">Five calls, each with its consequence.</p></div>
+</div>
+<p class="lead" style="margin-top:28px"><a href="https://www.yennyotero.com/zen/prototype/">Open the clickable prototype</a>, in Zen’s own look</p>
+<p class="small" style="margin-top:8px">Invented data. Portraits are AI-generated, not real people. Zen’s typeface is approximated.</p>
+<div class="foot"><p>From jobs to hiring plans</p><p>16</p></div>
+
+</section>
+<section id="measures">
+<p class="eyebrow">Measuring success</p>
+<h2>How I would know it is <em>working</em></h2>
+<div class="row" style="margin-top:44px">
+<div class="card"><h3>Speed</h3><ul><li>Time from request to a complete plan</li><li>Share of positions created with no ops edits</li><li>Ops hours per 100 positions</li></ul></div>
+<div class="card"><h3>Outcomes</h3><ul><li>Positions matched by the start date</li><li>Time to fill</li><li>Offer acceptance and rated fit</li><li>90-day retention and conversion to permanent</li></ul></div>
+<div class="card"><h3>Trust</h3><ul><li>Suggestions accepted as they are</li><li>Decisions resolved per plan, and how quickly</li><li>Districts that return for the next season</li></ul></div>
+</div>
+<div class="card amber" style="margin-top:32px;flex:none"><p><b>Guardrails:</b> no fall in educator quality ratings or no-show rates, and no group of educators losing access to roles.</p></div>
+<p class="small" style="margin-top:20px">Targets come from a baseline measured in shadow mode, not from guesses today.</p>
+<div class="foot"><p>From jobs to hiring plans</p><p>17</p></div>
+
+</section>
+<section id="rollout" class="alt">
+<p class="eyebrow">Learning plan</p>
+<h2>Three steps, each answering a different question</h2>
+<div class="row" style="margin-top:44px">
+<div class="card"><p class="tag">1 · Shadow</p><h3>Can Zen read the files and match like ops?</h3><p>Run on two live districts’ files while ops works as normal. Compare Zen’s plan and matches with theirs.</p></div>
+<div class="card"><p class="tag">2 · Concierge pilot</p><h3>Do districts trust the plan?</h3><p>Districts use the plan and decision queue. Ops sit behind it and fix what the system gets wrong.</p></div>
+<div class="card"><p class="tag">3 · Self-serve</p><h3>Does it scale without ops?</h3><p>Add chat and email intake. Open to more districts. Move ops from keying in to handling exceptions.</p></div>
+</div>
+<div class="card amber" style="margin-top:32px;flex:none"><p><b>Biggest risks:</b> wrong inferences at scale, educators feeling pushed into roles, and principals feeling bypassed. Each has a visible review step in the design.</p></div>
+<div class="foot"><p>From jobs to hiring plans</p><p>18</p></div>
+
+</section>
+<section id="close" class="dark" style="padding:0;display:flex;flex-direction:row">
+<div style="display:flex;flex-direction:column;justify-content:center;width:1100px;padding:128px 0 160px 128px">
+<p class="eyebrow">What I would ask next</p>
+<h2>Questions I would take to the team</h2>
+<ul style="margin-top:40px;gap:16px"><li style="color:var(--light);font-size:32px">How many distinct role types sit in a typical district file?</li><li style="color:var(--light);font-size:32px">Where does ops spend most of its time, and which rules do they use when matching?</li><li style="color:var(--light);font-size:32px">What can a principal veto, and who signs off on a district plan?</li><li style="color:var(--light);font-size:32px">Which two districts could pilot in shadow mode?</li></ul>
+<p class="lead" style="margin-top:44px;color:var(--light)">Thank you. I would like to hear where you <em>disagree</em>.</p>
+</div>
+<div style="flex:1;background:url(img/portrait.webp) center/cover"></div>
+
+</section>
+</div>
+<div id="bar"><span><button id="prev">Back</button> <button id="next">Next</button> <span id="count" style="margin-left:12px"></span></span><span>Arrow keys to move · <a href="Zen-design-task-Yenny-Otero.pdf">Download PDF</a><a href="/zen/prototype/">Open the prototype</a></span></div>
+<script>
+(function(){
+var st=document.getElementById('stage'),sl=[].slice.call(st.querySelectorAll('section')),i=0,N=sl.length;
+function fit(){var w=innerWidth,h=innerHeight-44,s=Math.min(w/1920,h/1080);st.style.transform='translate('+((w-1920*s)/2)+'px,'+((h-1080*s)/2)+'px) scale('+s+')'}
+function show(k){i=Math.max(0,Math.min(N-1,k));sl.forEach(function(e,j){e.classList.toggle('on',j===i)});document.getElementById('count').textContent=(i+1)+' / '+N;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('resize',fit);
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);if(e.key==='Home')show(0);if(e.key==='End')show(N-1)});
+document.getElementById('next').onclick=function(){show(i+1)};document.getElementById('prev').onclick=function(){show(i-1)};
+st.addEventListener('click',function(e){if(e.target.closest('a'))return;show(i+1)});
+var t0=null;st.addEventListener('touchstart',function(e){t0=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',function(e){if(t0===null)return;var d=e.changedTouches[0].clientX-t0;if(Math.abs(d)>50)show(i+(d<0?1:-1));t0=null});
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script></body></html>
